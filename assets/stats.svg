@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="210" viewBox="0 0 840 210">
+<style>text{font-family:Consolas, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', monospace;font-size:15px} .tw{animation:tw 3s ease-in-out infinite} @keyframes tw{0%,100%{opacity:.35}50%{opacity:1}}</style>
+<rect x="0.5" y="0.5" width="839" height="209" rx="10" fill="#0b0f1e" stroke="#262c4a"/>
+<text x="32" y="44" fill="#f4a37a" class="tw" style="animation-delay:0.0s">*</text>
+<text x="56" y="44" fill="#b8c0ee">stars</text>
+<text x="330" y="44" fill="#eef0ff" text-anchor="end">0</text>
+<text x="32" y="76" fill="#f4a37a" class="tw" style="animation-delay:0.4s">+</text>
+<text x="56" y="76" fill="#b8c0ee">contributions</text>
+<text x="330" y="76" fill="#eef0ff" text-anchor="end">52</text>
+<text x="32" y="108" fill="#f4a37a" class="tw" style="animation-delay:0.8s">~</text>
+<text x="56" y="108" fill="#b8c0ee">current streak</text>
+<text x="330" y="108" fill="#eef0ff" text-anchor="end">0 days</text>
+<text x="32" y="140" fill="#f4a37a" class="tw" style="animation-delay:1.2s">=</text>
+<text x="56" y="140" fill="#b8c0ee">best streak</text>
+<text x="330" y="140" fill="#eef0ff" text-anchor="end">5 days</text>
+<text x="32" y="172" fill="#f4a37a" class="tw" style="animation-delay:1.6s">o</text>
+<text x="56" y="172" fill="#b8c0ee">public repos</text>
+<text x="330" y="172" fill="#eef0ff" text-anchor="end">6</text>
+<line x1="380" y1="28" x2="380" y2="182" stroke="#262c4a"/>
+<text x="412" y="44" fill="#6c7398">languages</text>
+<text x="412" y="76" fill="#b8c0ee">YARA</text>
+<text x="540" y="76" fill="#e58fb0">####################<tspan fill="#262c4a"></tspan></text>
+<text x="808" y="76" fill="#eef0ff" text-anchor="end">100%</text>
+</svg>
