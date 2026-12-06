@@ -63,7 +63,7 @@ def repos():
         batch = json.loads(get(f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner&page={page}"))
         out += batch
         if len(batch) < 100:
-            return [r for r in out if not r.get("fork")]
+            return [r for r in out if not r.get("fork") and r.get("name", "").lower() != USER.lower()]
         page += 1
 
 
@@ -80,8 +80,35 @@ def esc(s):
     return html.escape(str(s))
 
 
+def night_sea(W, H):
+    """A faint starfield and two rows of drifting waves behind the card."""
+    import random
+    rnd = random.Random(7)
+    out = ['<defs><clipPath id="card"><rect x="1" y="1" width="%d" height="%d" rx="9"/></clipPath></defs>' % (W - 2, H - 2),
+           '<g clip-path="url(#card)">',
+           '<style>.st{animation:st 4s ease-in-out infinite} @keyframes st{0%,100%{opacity:.12}50%{opacity:.5}}'
+           ' .w1{animation:w1 6s linear infinite} @keyframes w1{from{transform:translateX(0)}to{transform:translateX(-24px)}}'
+           ' .w2{animation:w2 9s linear infinite} @keyframes w2{from{transform:translateX(-24px)}to{transform:translateX(0)}}</style>']
+    busy = [(24, 372, 44 + i * 32 - 16, 44 + i * 32 + 6) for i in range(5)]           # stat rows
+    busy += [(404, W - 24, 28, 50)] + [(404, W - 24, 76 + i * 26 - 16, 76 + i * 26 + 6) for i in range(5)]
+    placed = 0
+    while placed < 46:
+        x, y = rnd.uniform(14, W - 14), rnd.uniform(14, H - 44)
+        if any(x0 - 6 < x < x1 + 6 and y0 < y < y1 for x0, x1, y0, y1 in busy):
+            continue
+        placed += 1
+        ch = rnd.choice(".....+*")
+        out.append(f'<text x="{x:.0f}" y="{y:.0f}" fill="{LAV}" class="st" style="animation-delay:{rnd.uniform(0, 4):.2f}s;font-size:12px">{ch}</text>')
+    for cls, y, col, op in (("w1", H - 22, PINK, 0.5), ("w2", H - 8, ORANGE, 0.38)):
+        out.append(f'<g class="{cls}" fill="{col}" opacity="{op}">')
+        out += [f'<text x="{x}" y="{y}" style="font-size:17px">~</text>' for x in range(-24, W + 48, 12)]
+        out.append("</g>")
+    out.append("</g>")
+    return out
+
+
 def stats_svg(stars, repo_n, followers, total, cur, best, langs):
-    W, H = 840, 210
+    W, H = 840, 236
     rows = [("*", "stars", f"{stars:,}"), ("+", "contributions", f"{total:,}" if total is not None else "-"),
             ("~", "current streak", f"{cur} day{'s' if cur != 1 else ''}"), ("=", "best streak", f"{best} days"),
             ("o", "public repos", f"{repo_n}")]
@@ -89,6 +116,7 @@ def stats_svg(stars, repo_n, followers, total, cur, best, langs):
          f'<style>text{{font-family:{FONT};font-size:15px}} .tw{{animation:tw 3s ease-in-out infinite}} '
          f'@keyframes tw{{0%,100%{{opacity:.35}}50%{{opacity:1}}}}</style>',
          f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="10" fill="{BG}" stroke="{LINE}"/>']
+    t += night_sea(W, H)
     for i, (sym, label, val) in enumerate(rows):
         y = 44 + i * 32
         t.append(f'<text x="32" y="{y}" fill="{ORANGE}" class="tw" style="animation-delay:{i * 0.4:.1f}s">{sym}</text>')
