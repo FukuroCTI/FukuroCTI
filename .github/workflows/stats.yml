@@ -22,6 +22,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats.svg assets/graph.svg
-          git diff --cached --quiet || git commit -m "refresh stats"
+          git add assets/stats.svg assets/hunts.svg assets/graph.svg
+          git diff --cached --quiet || git commit -m "refresh stats and latest hunts"
           git push
