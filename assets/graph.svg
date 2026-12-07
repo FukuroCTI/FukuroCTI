@@ -379,6 +379,7 @@
 <text x="760" y="140" fill="#262c4a">.</text>
 <text x="774" y="44" fill="#b8c0ee">:</text>
 <text x="774" y="26" fill="#6c7398">dec</text>
+<text x="774" y="60" fill="#e58fb0">+</text>
 <text x="12" y="60" fill="#6c7398">mon</text>
 <text x="12" y="92" fill="#6c7398">wed</text>
 <text x="12" y="124" fill="#6c7398">fri</text>
