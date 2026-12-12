@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="826" height="190" viewBox="0 0 826 190">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="190" viewBox="0 0 840 190">
 <style>text{font-family:Consolas, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', monospace;font-size:13px} .hot{animation:hot 2.4s ease-in-out infinite} @keyframes hot{0%,100%{opacity:.55}50%{opacity:1}}</style>
-<rect x="0.5" y="0.5" width="825" height="189" rx="10" fill="#0b0f1e" stroke="#262c4a"/>
+<rect x="0.5" y="0.5" width="839" height="189" rx="10" fill="#0b0f1e" stroke="#262c4a"/>
 <text x="46" y="44" fill="#262c4a">.</text>
 <text x="46" y="26" fill="#6c7398">dec</text>
 <text x="46" y="60" fill="#262c4a">.</text>
@@ -384,14 +384,15 @@
 <text x="774" y="92" fill="#262c4a">.</text>
 <text x="774" y="108" fill="#262c4a">.</text>
 <text x="774" y="124" fill="#262c4a">.</text>
+<text x="774" y="140" fill="#262c4a">.</text>
 <text x="12" y="60" fill="#6c7398">mon</text>
 <text x="12" y="92" fill="#6c7398">wed</text>
 <text x="12" y="124" fill="#6c7398">fri</text>
-<text x="626" y="176" fill="#6c7398">less</text>
-<text x="666" y="176" fill="#262c4a">.</text>
-<text x="684" y="176" fill="#b8c0ee">:</text>
-<text x="702" y="176" fill="#e58fb0">+</text>
-<text x="720" y="176" fill="#f4a37a">#</text>
-<text x="738" y="176" fill="#eef0ff">@</text>
-<text x="762" y="176" fill="#6c7398">more</text>
+<text x="640" y="176" fill="#6c7398">less</text>
+<text x="680" y="176" fill="#262c4a">.</text>
+<text x="698" y="176" fill="#b8c0ee">:</text>
+<text x="716" y="176" fill="#e58fb0">+</text>
+<text x="734" y="176" fill="#f4a37a">#</text>
+<text x="752" y="176" fill="#eef0ff">@</text>
+<text x="776" y="176" fill="#6c7398">more</text>
 </svg>
